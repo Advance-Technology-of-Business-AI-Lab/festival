@@ -2,17 +2,17 @@
 <html lang="zh-CN" data-theme="christmas">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#401d28"><meta name="description" content="把冬日的浪漫，和新年的第一份祝福，都留给你。">
-<meta name="referrer" content="no-referrer"><title>把节日，过成我们的纪念日</title>
-<link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css?v=puppets-20261226-4"><style>html,body{margin:0;max-width:100%;overflow-x:clip}[hidden]{display:none!important}svg{max-width:100%;height:auto}</style>
-<script src="./config.js" defer></script><script src="./app.js?v=puppets-20261226-4" defer></script>
-</head>
+<meta name="theme-color" content="#401d28"><meta name="description" content="给朋友的一份冬日祝福，挂上照片，收藏这一年的好心情。">
+<meta name="referrer" content="no-referrer"><title>冬日来信 · 给朋友的小惊喜</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css?v=friend-tree-20261226-5"><style>html,body{margin:0;max-width:100%;overflow-x:clip}[hidden]{display:none!important}svg{max-width:100%;height:auto}</style>
+<script src="./config.js?v=friend-tree-20261226-5" defer></script><script src="./app.js?v=friend-tree-20261226-5" defer></script>
+<script src="./tree.js?v=friend-tree-20261226-5" defer></script><script type="application/json" id="tree-payload"></script></head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div id="holiday-transition" class="holiday-transition" aria-hidden="true" hidden>
   <div class="transition-wash"></div>
   <div class="transition-grain"></div>
-  <p class="transition-heading"><span id="transition-kicker">A LITTLE CHRISTMAS MAGIC</span><strong id="transition-title">把圣诞的浪漫，搬来你身边</strong></p>
+  <p class="transition-heading"><span id="transition-kicker">A LITTLE CHRISTMAS MAGIC</span><strong id="transition-title">把圣诞的好心情，送给你</strong></p>
   <div class="transition-track"></div>
   <div class="holiday-runner" id="holiday-runner">
     <svg class="santa-scene" viewBox="0 0 430 340" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -89,7 +89,7 @@
       <g class="trailing-magic" fill="#ebc47f"><path d="m388 164 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><circle cx="395" cy="209" r="3"/><path d="m288 270 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></g>
     </svg>
   </div>
-  <p class="transition-footer">把平凡的日子，过成我们的节日。</p>
+  <p class="transition-footer">给平常的日子，加一点节日的好心情。</p>
 </div>
 <p id="transition-announcement" class="sr-only" role="status" aria-live="polite"></p>
 <div class="fairy-lights" aria-hidden="true"><i style="--light:0"></i><i style="--light:1"></i><i style="--light:2"></i><i style="--light:3"></i><i style="--light:4"></i><i style="--light:5"></i><i style="--light:6"></i><i style="--light:7"></i><i style="--light:8"></i><i style="--light:9"></i><i style="--light:10"></i><i style="--light:11"></i><i style="--light:12"></i></div><div class="page">
@@ -98,17 +98,17 @@
 </header>
 <main>
 <section class="hero" aria-labelledby="headline">
-<div class="copy"><p class="eyebrow"><span class="tiny-star">✦</span> 叮咚！一份只属于你的节日魔法</p>
-<p class="dedication">亲爱的 <span data-recipient>你</span>，</p>
-<h1 id="headline">这个冬天，<br>把<span class="italic">所有偏爱</span>都给你。</h1>
-<p class="intro" id="intro">把雪花装进信封，把星光系在树梢。<br>今年的圣诞愿望很简单：身边是你，就好。</p>
+<div class="copy"><p class="eyebrow"><span class="tiny-star">✦</span> 叮咚！一份送给朋友的节日小惊喜</p>
+<p class="dedication">嗨，<span data-recipient>朋友</span>！</p>
+<h1 id="headline">这个冬天，<br>送你<span class="italic">一树好心情</span>。</h1>
+<p class="intro" id="intro">很高兴这一年认识你。<br>挂一张照片，写一句祝福，给冬天留个小纪念。</p>
 <div class="actions"><button class="primary" type="button" id="open-letter">拆开这封信 <span>↗</span></button><button class="text-button" type="button" id="celebrate">许一个小愿望 <span>✧</span></button></div>
-<p id="wish" class="wish" role="status" aria-live="polite">愿所有不期而遇，都是我们的小幸运。</p>
+<button type="button" class="tree-entry" id="decorate-tree">装饰圣诞树 · 挂照片与留言 ↗</button><p id="wish" class="wish" role="status" aria-live="polite">愿你的冬天有热饮，日常有小惊喜。</p>
 </div>
-<div class="art puppet-stage" aria-hidden="true">
+<div class="art puppet-stage" role="group" aria-label="节日角色和可以挂照片的圣诞树">
 <div class="stage-moon"></div><span class="stage-star s1">✦</span><span class="stage-star s2">✧</span><span class="stage-star s3">✦</span>
 <div class="snow-bank bank-back"></div><div class="snow-bank bank-front"></div>
-<div class="theme-world christmas-world"><svg class="stage-tree" viewBox="0 0 300 420" fill="none">
+<div class="theme-world christmas-world"><div class="tree-preview" id="tree-preview"><svg class="tree-drawing" aria-hidden="true" viewBox="0 0 300 420" fill="none">
 <defs><linearGradient id="fir3" x1="70" y1="100" x2="260" y2="350" gradientUnits="userSpaceOnUse"><stop stop-color="#4aab8a"/><stop offset="1" stop-color="#16514c"/></linearGradient></defs>
 <ellipse cx="151" cy="394" rx="116" ry="15" fill="#071f2c" opacity=".2"/><rect x="136" y="331" width="28" height="61" rx="5" fill="#ae7856"/>
 <path d="M150 37 90 146h31L62 235h36L26 351q122 44 248 0l-74-116h38l-60-89h31L150 37Z" fill="url(#fir3)" stroke="#9dc8aa" stroke-width="2"/>
@@ -118,7 +118,7 @@
 <g fill="#f4a1a3" stroke="#ffe6c6" stroke-width="2"><circle cx="150" cy="126" r="10"/><circle cx="111" cy="214" r="12"/><circle cx="195" cy="277" r="13"/><circle cx="110" cy="328" r="11"/></g>
 <g class="pine-bulbs" fill="#fff0ad"><circle cx="145" cy="175" r="5"/><circle cx="196" cy="220" r="5"/><circle cx="92" cy="271" r="5"/><circle cx="161" cy="322" r="5"/><circle cx="222" cy="340" r="5"/></g>
 <g transform="translate(50 352)"><rect width="65" height="43" rx="7" fill="#eaa08f"/><path d="M27 0h11v43H27z" fill="#ffe5b0"/><path d="M33 0C5-20 14-31 32-6 58-31 64-15 33 0Z" stroke="#ffe5b0" stroke-width="4"/></g>
-<g transform="translate(190 361)"><rect width="63" height="37" rx="7" fill="#c48cb5"/><path d="M25 0h11v37H25z" fill="#f7d697"/></g></svg><svg class="resident-santa" viewBox="0 0 430 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(190 361)"><rect width="63" height="37" rx="7" fill="#c48cb5"/><path d="M25 0h11v37H25z" fill="#f7d697"/></g></svg><div class="ornament-layer" id="preview-ornaments"></div><button type="button" id="open-tree" class="tree-zoom">＋ 放大挂照片</button></div><svg class="resident-santa" viewBox="0 0 430 340" fill="none" xmlns="http://www.w3.org/2000/svg">
       <ellipse cx="216" cy="309" rx="142" ry="13" fill="#170f19" opacity=".25"/>
       <g class="walker-leg leg-back" stroke="#30272d" stroke-width="23" stroke-linecap="round"><path d="m171 249-17 35 27 15"/></g>
       <g class="walker-leg leg-front" stroke="#30272d" stroke-width="24" stroke-linecap="round"><path d="m201 248 17 34 29 10"/></g>
@@ -209,22 +209,51 @@
 <ellipse cx="89" cy="115" rx="49" ry="41" fill="#fff0e5"/><ellipse cx="68" cy="112" rx="5" ry="7" fill="#423847"/><ellipse cx="111" cy="112" rx="5" ry="7" fill="#423847"/><path d="m85 122 5 5 5-5" stroke="#cf8b95" stroke-width="4" stroke-linecap="round"/>
 <path d="M78 132q12 10 24 0" stroke="#ac7981" stroke-width="2" stroke-linecap="round"/><ellipse cx="59" cy="127" rx="9" ry="5" fill="#edb4b1"/><ellipse cx="120" cy="127" rx="9" ry="5" fill="#edb4b1"/>
 <path d="M61 151h59" stroke="#c95766" stroke-width="14" stroke-linecap="round"/><path d="m105 149 11 33 11-6-9-27" fill="#c95766"/></g></svg><div class="sky-burst burst-one"></div><div class="sky-burst burst-two"></div></div>
-<div class="scene-caption"><span>♡</span><p class="art-caption" id="art-caption">愿圣诞的魔法，偷偷落在你身边。</p></div>
+<div class="scene-caption"><span>✦</span><p class="art-caption" id="art-caption">愿圣诞的魔法，偷偷落在你身边。</p></div>
 <div hidden><span id="art-number"></span><span id="art-month"></span><strong id="year-number"></strong></div></div>
 </section>
 <section class="bottom" aria-label="节日寄语与倒计时">
-<div class="note"><span class="section-index">♡ 我们的小约定</span><p>圣诞的雪，新年的光，<br><em>都不如身旁的你。</em></p></div>
+<div class="note"><span class="section-index">✦ 给朋友的好祝愿</span><p>愿生活里有好天气，<br><em>也有聊得来的朋友。</em></p></div>
 <div class="countdown"><span class="section-index" id="countdown-label">距离一起迎接 2027</span><div class="digits" id="countdown" aria-label="新年倒计时">—</div><small>北京时间 · UTC+8</small></div>
 </section>
 </main>
-<footer><span>Made with love, for <span data-recipient>你</span>.</span><span>冬有暖意 · 岁岁有你</span><button type="button" id="customize" class="quiet">写下我们的名字 ↗</button></footer>
+<footer><span>A little winter cheer, for <span data-recipient>朋友</span>.</span><span>友谊常在 · 节日快乐</span><button type="button" id="customize" class="quiet">写一份朋友祝福 ↗</button></footer>
 </div>
-<dialog id="letter" aria-labelledby="letter-title"><button class="close" type="button" data-close aria-label="关闭信件">×</button><p class="eyebrow">A LETTER, JUST FOR YOU</p><h2 id="letter-title">给最特别的<span data-recipient>你</span></h2><div class="letter-body" id="letter-body"></div><p class="signature">一直陪着你的<br><span data-sender>我</span> ♡</p><p class="letter-date" id="letter-date"></p></dialog>
-<dialog id="editor" aria-labelledby="editor-title"><button class="close" type="button" data-close aria-label="关闭定制">×</button><p class="eyebrow">MAKE IT OURS</p><h2 id="editor-title">把祝福写给 TA</h2><form id="custom-form">
-<label for="recipient">给谁的称呼</label><input id="recipient" name="recipient" maxlength="24" placeholder="例如：宝贝" required>
-<label for="sender">你的落款</label><input id="sender" name="sender" maxlength="24" placeholder="例如：一直想你的我" required>
+<dialog id="letter" aria-labelledby="letter-title"><button class="close" type="button" data-close aria-label="关闭信件">×</button><p class="eyebrow">A LETTER, JUST FOR YOU</p><h2 id="letter-title">给<span data-recipient>朋友</span>的一份节日祝福</h2><div class="letter-body" id="letter-body"></div><p class="signature">祝你节日快乐<br><span data-sender>我</span></p><p class="letter-date" id="letter-date"></p></dialog>
+<dialog id="editor" aria-labelledby="editor-title"><button class="close" type="button" data-close aria-label="关闭定制">×</button><p class="eyebrow">WRITE A FRIENDLY WISH</p><h2 id="editor-title">把祝福写给朋友</h2><form id="custom-form">
+<label for="recipient">给谁的称呼</label><input id="recipient" name="recipient" maxlength="24" placeholder="例如：小林" required>
+<label for="sender">你的落款</label><input id="sender" name="sender" maxlength="24" placeholder="例如：你的朋友" required>
 <label for="message">想说的话（两个节日共用，最多 1200 字）</label><textarea id="message" name="message" rows="5" maxlength="1200" required></textarea>
-<p class="form-hint">生成的链接包含这段祝福，收到链接的人均可阅读。</p><button class="primary" type="submit">生成专属祝福链接 ↗</button></form>
-<div id="share-result" hidden><label for="share-link">复制这个链接发给 TA</label><input id="share-link" readonly><button class="text-button" id="copy-link" type="button">复制链接</button><p id="copy-status" role="status"></p></div></dialog>
-<noscript><p class="noscript">愿这个冬天有人陪你，愿新年的每一天都有好事发生。开启 JavaScript 可以查看动态祝福与信件。</p></noscript>
+<p class="form-hint">链接包含文字祝福，不包含照片。照片树请点击「装饰圣诞树」后导出祝福文件。</p><button class="primary" type="submit">生成专属祝福链接 ↗</button></form>
+<div id="share-result" hidden><label for="share-link">复制这个文字祝福链接发给朋友</label><input id="share-link" readonly><button class="text-button" id="copy-link" type="button">复制链接</button><p id="copy-status" role="status"></p></div></dialog>
+
+<dialog id="tree-studio" class="tree-studio" aria-labelledby="tree-studio-title">
+<button class="close" type="button" data-close aria-label="关闭圣诞树">×</button>
+<div class="studio-heading"><p class="eyebrow">A LITTLE TREE OF GOOD MEMORIES</p><h2 id="tree-studio-title">把好心情挂上圣诞树</h2><p>选一个挂点，放张照片、留句话，或挂个小装饰。</p></div>
+<div class="studio-layout">
+<div class="studio-scene"><div id="studio-tree" class="decoratable-tree"><svg class="tree-drawing" aria-hidden="true" viewBox="0 0 300 420" fill="none">
+<defs><linearGradient id="fir-studio" x1="70" y1="100" x2="260" y2="350" gradientUnits="userSpaceOnUse"><stop stop-color="#4aab8a"/><stop offset="1" stop-color="#16514c"/></linearGradient></defs>
+<ellipse cx="151" cy="394" rx="116" ry="15" fill="#071f2c" opacity=".2"/><rect x="136" y="331" width="28" height="61" rx="5" fill="#ae7856"/>
+<path d="M150 37 90 146h31L62 235h36L26 351q122 44 248 0l-74-116h38l-60-89h31L150 37Z" fill="url(#fir-studio)" stroke="#9dc8aa" stroke-width="2"/>
+<path d="M101 143q49 21 98 0M73 231q77 26 154 0M43 337q108 39 215 0" stroke="#def3da" stroke-width="9" stroke-linecap="round"/>
+<path d="m150 13 8 19 21 1-16 14 5 20-18-11-18 11 5-20-16-14 21-1Z" fill="#ffdc80" stroke="#fff0c8" stroke-width="2"/>
+<path d="M117 128q64 20 63 57-1 32-87 54-42 37 98 69 50 17 46 37" stroke="#ffce83" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/>
+<g fill="#f4a1a3" stroke="#ffe6c6" stroke-width="2"><circle cx="150" cy="126" r="10"/><circle cx="111" cy="214" r="12"/><circle cx="195" cy="277" r="13"/><circle cx="110" cy="328" r="11"/></g>
+<g class="pine-bulbs" fill="#fff0ad"><circle cx="145" cy="175" r="5"/><circle cx="196" cy="220" r="5"/><circle cx="92" cy="271" r="5"/><circle cx="161" cy="322" r="5"/><circle cx="222" cy="340" r="5"/></g>
+<g transform="translate(50 352)"><rect width="65" height="43" rx="7" fill="#eaa08f"/><path d="M27 0h11v43H27z" fill="#ffe5b0"/><path d="M33 0C5-20 14-31 32-6 58-31 64-15 33 0Z" stroke="#ffe5b0" stroke-width="4"/></g>
+<g transform="translate(190 361)"><rect width="63" height="37" rx="7" fill="#c48cb5"/><path d="M25 0h11v37H25z" fill="#f7d697"/></g></svg><div class="ornament-layer" id="studio-ornaments"></div></div><p class="tree-legend">✦ 10 个挂点，都可以换成自己的内容</p></div>
+<form id="ornament-form" class="ornament-form">
+<p class="slot-heading" id="slot-heading">正在装饰第 1 个挂点</p>
+<label for="ornament-type">挂点什么？</label><select id="ornament-type"><option value="photo">一张照片</option><option value="note">一句留言</option><option value="charm">一个小挂件</option></select>
+<div id="photo-fields"><label class="photo-pick" for="ornament-photo">＋ 选择一张照片<input id="ornament-photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp"></label><div class="photo-preview-wrap" id="photo-preview-wrap" hidden><img id="ornament-preview" alt="照片挂件预览"></div><p class="field-help">支持常见图片格式，最大 15 MB。照片会居中裁成方形小挂件。</p></div>
+<div id="charm-fields" hidden><label for="ornament-charm">挑一个小挂件</label><select id="ornament-charm"><option value="⭐">⭐ 星星</option><option value="🎁">🎁 礼物</option><option value="🔔">🔔 铃铛</option><option value="❄️">❄️ 雪花</option><option value="☕">☕ 热饮</option><option value="🍪">🍪 饼干</option><option value="🧣">🧣 围巾</option><option value="🎄">🎄 小树</option></select></div>
+<label id="ornament-caption-label" for="ornament-caption">给照片配句话（可不填）</label><textarea id="ornament-caption" maxlength="120" rows="3" placeholder="例如：这杯热可可，值得再喝一次。"></textarea>
+<div class="ornament-buttons"><button id="save-ornament" class="primary" type="submit">挂到树上 ✦</button><button id="remove-ornament" class="text-button" type="button" disabled>取下这个挂件</button></div>
+<p id="ornament-status" class="form-hint" role="status" aria-live="polite"></p>
+</form></div>
+<div class="studio-footer"><p>装饰保存在当前设备。发给朋友时，导出带照片的祝福文件，打开就能看到。</p><button id="export-tree" type="button" class="primary">导出祝福文件 ↗</button></div>
+<p id="tree-export-status" class="form-hint" role="status" aria-live="polite"></p>
+</dialog>
+<dialog id="ornament-viewer" class="ornament-viewer" aria-labelledby="ornament-view-title"><button class="close" type="button" data-close aria-label="关闭挂件">×</button><p class="eyebrow">A LITTLE GOOD MEMORY</p><h2 id="ornament-view-title">树上的小纪念</h2><img id="memory-photo" alt="圣诞树上的照片" hidden><div id="memory-charm" class="memory-charm" hidden></div><p id="memory-caption"></p><button id="edit-memory" class="text-button" type="button">换个内容 ↗</button></dialog>
+<noscript><p class="noscript">愿你冬天有热饮，愿新年的每一天都有好事发生。开启 JavaScript 可以查看动态祝福与信件。</p></noscript>
 </body></html>

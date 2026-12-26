@@ -20,7 +20,7 @@
   let w = innerWidth, h = innerHeight;
   let flakes = [], sparks = [];
   const canvas = $("sky"), ctx = canvas.getContext("2d");
-  const wishes = ["愿你有好眠，也有好梦。","愿你的快乐，不止今天。","愿我们，岁岁常相见。","愿所有小愿望，都慢慢实现。","愿下一场雪，也有你在身边。"];
+  const wishes = ["愿你有好眠，也有好梦。","愿你的快乐，不止今天。","愿你所盼的好事，慢慢到来。","愿所有小愿望，都慢慢实现。","愿下一场雪，带来一点小惊喜。"];
   let wishIndex = 0;
   const recipient = () => personal.recipient || defaults.recipient || "你";
   function nextYear(now = new Date()) {
@@ -29,7 +29,7 @@
   function paintText() {
     document.querySelectorAll("[data-recipient]").forEach(el => el.textContent = recipient());
     document.querySelectorAll("[data-sender]").forEach(el => el.textContent = personal.sender || defaults.sender || "我");
-    $("letter-body").textContent = personal.message || defaults[theme === "christmas" ? "christmasMessage" : "newyearMessage"] || "愿你平安喜乐，愿我们岁岁相伴。";
+    $("letter-body").textContent = personal.message || defaults[theme === "christmas" ? "christmasMessage" : "newyearMessage"] || "愿你平安喜乐，常有好心情。";
     $("letter-date").textContent = new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",year:"numeric",month:"long",day:"numeric"}).format(new Date());
   }
   function setTheme(value, updateURL) {
@@ -37,13 +37,13 @@
     document.documentElement.dataset.theme = theme;
     $("christmas").setAttribute("aria-pressed", String(theme === "christmas"));
     $("newyear").setAttribute("aria-pressed", String(theme === "newyear"));
-    $("headline").innerHTML = theme === "christmas" ? '这个冬天，<br>把<span class="italic">所有偏爱</span>都给你。' : '新年的第一份心动，<br>还是<span class="italic">你</span>。';
-    $("intro").innerHTML = theme === "christmas" ? "把雪花装进信封，把星光系在树梢。<br>今年的圣诞愿望很简单：身边是你，就好。" : "把昨日的温柔，写进明天的序章。<br>新的一年，想和你继续收藏每一个平凡日常。";
+    $("headline").innerHTML = theme === "christmas" ? '这个冬天，<br>送你<span class="italic">一树好心情</span>。' : '新的一年，<br>愿<span class="italic">好事常来</span>。';
+    $("intro").innerHTML = theme === "christmas" ? "很高兴这一年认识你。<br>挂一张照片，写一句祝福，给冬天留个小纪念。" : "感谢这一年的聊天、分享和小小的照顾。<br>新的一年，也祝你忙有所获，闲有所乐。";
     $("art-number").textContent = theme === "christmas" ? "25" : "01";
     $("art-month").textContent = theme === "christmas" ? "DECEMBER" : "JANUARY";
-    $("art-caption").textContent = theme === "christmas" ? "愿圣诞的魔法，偷偷落在你身边。" : "愿新年的每一束烟花，都为你闪耀。";
+    $("art-caption").textContent = theme === "christmas" ? "点点树上的挂件，收藏今年的小美好。" : "愿新年的每一束烟花，都为你闪耀。";
     document.querySelector('meta[name="theme-color"]').content = theme === "christmas" ? "#401d28" : "#111e2c";
-    document.title = (theme === "christmas" ? "圣诞快乐" : "新年快乐") + "，" + recipient() + " ♡";
+    document.title = (theme === "christmas" ? "圣诞快乐" : "新年快乐") + "，" + recipient() + " ✦";
     if (updateURL) { const url = new URL(location.href); url.searchParams.set("theme",theme); history.replaceState(null,"",url); }
     paintText(); tick();
     if (paused) draw(0);
@@ -57,7 +57,7 @@
     $("year-number").textContent = year;
     if (inNewYearDay) {
       $("countdown-label").textContent = "我们一起迎来了 " + year;
-      $("countdown").textContent = "新年快乐 ♡";
+      $("countdown").textContent = "新年快乐 ✦";
       return;
     }
     const left = Math.max(0, new Date(year + "-01-01T00:00:00+08:00").getTime() - now.getTime());
@@ -147,7 +147,7 @@
     layer.dataset.destination = target;
     layer.dataset.actor = theme;
     layer.hidden = false;
-    $("transition-kicker").textContent = theme === "christmas" ? "WITH LOVE, FROM CHRISTMAS" : "WITH JOY, FROM NEW YEAR";
+    $("transition-kicker").textContent = theme === "christmas" ? "GOOD CHEER, FROM CHRISTMAS" : "WITH JOY, FROM NEW YEAR";
     $("transition-title").textContent = theme === "christmas" ? "圣诞老人，送你走进新的一年" : "带着新年的好运，跑回圣诞童话";
     $("transition-announcement").textContent = theme === "christmas" ? "圣诞老人搬着圣诞树，从左往右送你去元旦。" : "小朋友带着鞭炮，从右往左跑回圣诞。";
     document.querySelector(".page").setAttribute("aria-busy","true");
@@ -200,7 +200,7 @@
     setTheme(theme,false);
   });
   $("copy-link").addEventListener("click",async()=>{
-    try { await navigator.clipboard.writeText($("share-link").value);$("copy-status").textContent="已复制，可以发给 TA 了。"; }
+    try { await navigator.clipboard.writeText($("share-link").value);$("copy-status").textContent="文字祝福链接已复制。照片树请导出祝福文件。"; }
     catch(_){$("share-link").focus();$("share-link").select();$("copy-status").textContent="请长按或按 Ctrl/Cmd+C 复制上方链接。";}
   });
   addEventListener("resize",()=>{if(innerWidth!==w)finishTransition();resize();});
