@@ -1,5 +1,5 @@
 const { test, expect } = require("@playwright/test");
-test("both themes, letter, wishes and animation controls", async ({ page }) => {
+test("both storybook themes, letter and wishes", async ({ page }) => {
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
   await page.goto("/");
@@ -12,17 +12,14 @@ test("both themes, letter, wishes and animation controls", async ({ page }) => {
   await page.locator("#newyear").click();
   await expect(page.locator("html")).toHaveAttribute("data-theme","newyear");
   await expect(page.locator("#headline")).toContainText("新年的第一份心动");
-  await expect(page.locator(".tree")).not.toBeVisible();
-  await expect(page.locator(".year-art")).toBeVisible();
+  await expect(page.locator(".christmas-art")).not.toBeVisible();
+  await expect(page.locator(".newyear-art")).toBeVisible();
   await page.locator("#open-letter").click();
   await expect(page.locator("#letter-body")).toContainText("新年快乐");
   await page.locator("#letter [data-close]").click();
   await page.locator("#celebrate").click();
   await expect(page.locator("#wish")).toHaveText("愿你有好眠，也有好梦。");
-  await page.locator("#motion").click();
-  await expect(page.locator("#motion")).toHaveText("开启动效");
-  await page.locator("#motion").click();
-  await expect(page.locator("#motion")).toHaveText("暂停动效");
+  await expect(page.locator("#motion")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 test("personal greeting survives a shared link and renders as text", async ({ page }) => {
@@ -56,7 +53,7 @@ test("mobile fits viewport, including both dialogs", async ({ page }) => {
 test("system reduced motion defaults to paused", async ({ page }) => {
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto("/");
-  await expect(page.locator("#motion")).toHaveText("开启动效");
+  await expect(page.locator("#motion")).toHaveCount(0);
   await expect(page.locator("html")).toHaveClass("paused");
 });
 test("new year uses Beijing midnight and correct year", async ({ page }) => {
@@ -67,4 +64,54 @@ test("new year uses Beijing midnight and correct year", async ({ page }) => {
   await page.clock.fastForward(2000);
   await expect(page.locator("#countdown")).toHaveText("新年快乐 ♡");
   await expect(page.locator("#year-number")).toHaveText("2027");
+});
+
+test("characters cross the entire viewport in opposite directions", async ({ page }) => {
+  await page.setViewportSize({width:1200,height:800});
+  const errors=[];page.on("pageerror",error=>errors.push(error.message));
+  await page.goto("/");
+  await page.locator("#newyear").click();
+  const overlay=page.locator("#holiday-transition"),runner=page.locator("#holiday-runner");
+  await expect(overlay).toBeVisible();
+  await expect(overlay).toHaveAttribute("data-destination","newyear");
+  await expect(page.locator(".newyear-scene")).toBeVisible();
+  const kidStart=await runner.boundingBox();
+  await page.waitForTimeout(450);
+  const kidLater=await runner.boundingBox();
+  expect(kidLater.x).toBeLessThan(kidStart.x);
+  expect(await overlay.evaluate(el=>el.getBoundingClientRect().width)).toBe(1200);
+  await expect(overlay).not.toBeVisible({timeout:5000});
+  await expect(page.locator("html")).toHaveAttribute("data-theme","newyear");
+  await page.locator("#christmas").click();
+  await expect(overlay).toHaveAttribute("data-destination","christmas");
+  await expect(page.locator(".santa-scene")).toBeVisible();
+  const santaStart=await runner.boundingBox();
+  await page.waitForTimeout(450);
+  const santaLater=await runner.boundingBox();
+  expect(santaLater.x).toBeGreaterThan(santaStart.x);
+  await expect(overlay).not.toBeVisible({timeout:5000});
+  await expect(page.locator("html")).toHaveAttribute("data-theme","christmas");
+  await expect(page.locator("#newyear")).toBeEnabled();
+  expect(errors).toEqual([]);
+});
+test("mobile transition stays inside screen and cleans up on resize", async ({ page }) => {
+  await page.setViewportSize({width:375,height:812});
+  await page.goto("/");
+  await page.locator("#newyear").click();
+  await expect(page.locator("#holiday-transition")).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await page.setViewportSize({width:390,height:844});
+  await expect(page.locator("#holiday-transition")).not.toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-theme","newyear");
+  await expect(page.locator("#newyear")).toBeEnabled();
+});
+test("reduced motion switches without a crossing and storybook images load", async ({ page }) => {
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/");
+  await expect(page.locator(".christmas-art")).toBeVisible();
+  await expect.poll(()=>page.locator(".christmas-art").evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+  await page.locator("#newyear").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme","newyear");
+  await expect(page.locator("#holiday-transition")).not.toBeVisible();
+  await expect.poll(()=>page.locator(".newyear-art").evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
 });

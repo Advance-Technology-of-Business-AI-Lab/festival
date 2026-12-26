@@ -3,3 +3,99 @@
 @media(min-width:1500px){.hero{min-height:700px}}
 @media(max-width:800px){.page{padding:28px 7% 20px}header{flex-wrap:wrap;gap:20px}.wordmark{font-size:22px}nav{order:3;width:100%;justify-content:center}nav button{flex:1}nav span{margin-left:12px}.hero{grid-template-columns:1fr;gap:0}.copy{padding:44px 0 0}.eyebrow{font-size:8px;letter-spacing:2.3px}.dedication{margin-top:28px}h1{font-size:clamp(32px,6.5vw,48px)}.intro{font-size:12px}.actions{gap:22px;margin-top:25px}.art{min-height:420px;width:100%;max-width:440px;margin:auto}.tree{max-width:340px}.halo{width:85%;max-width:355px}.art-label{right:2%;top:13%}.art-label span{font-size:45px}.art-caption{font-size:11px;bottom:8px}.bottom{grid-template-columns:1fr;padding:25px 0}.note p{font-size:19px}.countdown{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}.digits{font-size:29px}footer{flex-wrap:wrap;gap:8px;font-size:9px}footer>span:nth-child(2){display:none}dialog{padding:32px 25px}.year-art strong{font-size:108px}.year-art span{font-size:13px}.year-art i{margin-top:22px}.year-orbit{width:73%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* A warm illustrated fairytale, rather than an editorial grid. */
+:root{--bg:#2c183b;--ink:#fff1df;--muted:#dec4cf;--gold:#f6ce93;--line:rgba(247,217,182,.16);--serif:Georgia,"STKaiti","KaiTi","Songti SC",serif}
+body{background:radial-gradient(ellipse at 76% 35%,#674064 0,transparent 54%),radial-gradient(ellipse at 18% 90%,#593047 0,transparent 55%),var(--bg)}
+body:before{display:none}
+.page{max-width:1560px;padding:38px 5.5% 24px}
+header{border:0;padding-bottom:10px;position:relative;z-index:3}
+.wordmark{font:28px var(--serif);letter-spacing:5px;text-shadow:0 2px 20px #ffcaaf33}
+.wordmark span{font-size:8px;letter-spacing:2.4px;margin-top:10px}
+nav{border-color:#f3c89b44;padding:5px;background:#2b1b3929;backdrop-filter:blur(9px)}
+nav button{padding:12px 25px;color:#edcfd5;transition:background .3s,color .3s,box-shadow .3s}
+nav button[aria-pressed=true]{background:linear-gradient(135deg,#fbe1ac,#e9b594);box-shadow:0 3px 19px #f8c88c26;color:#50304a}
+.hero{grid-template-columns:.82fr 1.18fr;gap:0;min-height:670px}
+.copy{padding:55px 0 45px}
+.eyebrow{font-size:12px;letter-spacing:2.5px;color:#f3d2aa}
+.dedication{font-family:var(--serif);font-size:19px;margin-top:39px;color:#efd1d7}
+h1{font-size:clamp(37px,4.1vw,63px);line-height:1.48;letter-spacing:2px;text-shadow:0 4px 38px #ffcfaa20}
+.italic{color:#ffdc9e;font-style:normal;position:relative}
+.italic:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;border-top:2px solid #f4be8c7d;border-radius:50%;transform:rotate(-3deg)}
+.intro{font-size:14px;line-height:2.2;color:#e2c7d4}
+.actions{gap:23px}
+.primary{border-radius:32px;border-color:#f7d49d;background:linear-gradient(135deg,#ffe7b4,#edb28d);box-shadow:0 6px 32px #d9857929;padding:17px 27px;color:#523045;transition:transform .25s,box-shadow .25s}
+.primary:hover{background:linear-gradient(135deg,#fff1ce,#f7c6a5);transform:translateY(-2px);box-shadow:0 8px 35px #ecb37d3b}
+.text-button{color:#f5d5b3;border-bottom:1px dashed #e9bf9659;padding-bottom:8px}
+.wish{color:#dfc0d0;font-size:12px;margin-top:28px}
+.art.storybook-stage{min-height:570px;margin-right:-7%;margin-left:-5%;overflow:visible}
+.scene-aura{position:absolute;inset:7%;border-radius:50%;background:#f0ac9e12;filter:blur(40px)}
+.storybook-art{position:relative;width:119%;max-width:none;height:auto;object-fit:contain;filter:saturate(.97);mask-image:radial-gradient(ellipse 51% 51% at 50% 49%,#000 56%,#000c 69%,transparent 99%);animation:scene-breathe 9s ease-in-out infinite}
+.storybook-art.newyear-art{display:none}
+[data-theme=newyear] .storybook-art.christmas-art{display:none}
+[data-theme=newyear] .storybook-art.newyear-art{display:block}
+.art-label[hidden],.year-art[hidden]{display:none!important}
+.scene-caption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:11px;text-align:center;padding:0 12px}
+.scene-caption>span{font:24px var(--serif);color:#edb9bd}
+.scene-caption .art-caption{position:static;font:14px/1.8 var(--serif);letter-spacing:1.2px;color:#efd5cd}
+.scene-spark{position:absolute;z-index:2;color:#ffe3ae;text-shadow:0 0 13px #fbd4a6;animation:twinkle 3s ease-in-out infinite}
+.spark-one{left:12%;top:20%;font-size:29px}.spark-two{right:5%;top:43%;font-size:36px;animation-delay:1s}.spark-three{left:19%;bottom:20%;font-size:19px;animation-delay:2s}
+.bottom{border-top:1px solid #f7d7bb24;border-bottom:0;padding:32px 18px 25px;grid-template-columns:1.1fr 1fr;align-items:center}
+.section-index{font-size:12px;letter-spacing:2px;color:#e7c9c7}
+.note p{font:24px/1.65 var(--serif);margin-top:12px}.note em{color:#ffdaa5}
+.countdown{border:0;padding:10px 0 10px 30px;text-align:right}
+.digits{justify-content:flex-end;font-size:34px;gap:22px;color:#ffe6bc}.digits small{color:#dcbecb;font-size:10px}
+.countdown>small{opacity:.65}
+footer{padding-top:23px;border-top:1px solid #f7d7bb16;color:#cbaabf;font-size:11px}
+footer .quiet{color:#f2d0b0;font-size:11px}
+.fairy-lights{position:absolute;top:0;left:0;right:0;height:30px;display:flex;justify-content:space-around;pointer-events:none;overflow:visible;z-index:2}
+.fairy-lights:before{content:"";position:absolute;top:-24px;left:-5%;width:110%;height:39px;border-bottom:1px solid #ab83678c;border-radius:50%}
+.fairy-lights i{display:block;position:relative;top:calc(5px + var(--light)*.4px);width:6px;height:9px;border-radius:50%;background:#f8dba1;box-shadow:0 0 13px 4px #f9ca7d33;animation:bulb-glow 3s ease-in-out infinite;animation-delay:calc(var(--light)*-.27s)}
+.fairy-lights i:nth-child(3n){background:#eaa3b0;box-shadow:0 0 14px 4px #eaa3b02b}
+[data-theme=newyear]{--bg:#17243e}
+[data-theme=newyear] body{background:radial-gradient(ellipse at 76% 35%,#334f67 0,transparent 56%),radial-gradient(ellipse at 12% 90%,#32304c 0,transparent 55%),var(--bg)}
+[data-theme=newyear] .fairy-lights i{background:#f9a585;box-shadow:0 0 16px 5px #ed6e542e}
+dialog{border-radius:24px;border:1px solid #f9ddb5;background:linear-gradient(145deg,#fff6e8,#f4e2d5);box-shadow:0 30px 140px #160f2966}
+dialog h2{font-family:var(--serif);color:#62404a}
+dialog .primary{color:#523045}.letter-body{color:#674d50}
+.close{border-radius:50%;color:#9d6e6e}.form-hint{color:#8b6b70}
+input,textarea{border-radius:12px;border-color:#d9beb0;background:#fffbf4}
+@keyframes scene-breathe{50%{transform:translateY(-7px)}}
+@keyframes bulb-glow{50%{opacity:.55;box-shadow:0 0 8px 2px #f9ca7d22}}
+@media(max-width:1000px) and (min-width:801px){h1{font-size:40px}.hero{min-height:620px}.art.storybook-stage{min-height:500px}.primary{padding:15px 19px}.actions{gap:16px}.intro{font-size:12px}}
+@media(max-width:800px){.page{padding:35px 7% 20px}header{gap:23px;padding-bottom:0}.wordmark{font-size:25px}.wordmark span{font-size:7px;letter-spacing:1.9px}nav{margin-top:0}nav button{padding:10px 20px}.hero{grid-template-columns:1fr;min-height:auto}.copy{padding:36px 0 0;text-align:center}.eyebrow{font-size:10px;letter-spacing:1px}.tiny-star{margin-right:5px}.dedication{font-size:17px;margin:24px 0 15px}h1{font-size:clamp(35px,8.2vw,56px);line-height:1.5;letter-spacing:1px}.intro{font-size:12px;line-height:2.05}.actions{justify-content:center;gap:19px;margin-top:26px}.primary{padding:15px 19px;font-size:12px}.primary span{margin-left:13px}.text-button{font-size:11px}.wish{font-size:10px;margin:22px 0 0}.art.storybook-stage{min-height:330px;width:100%;max-width:none;margin:0;padding-bottom:32px}.storybook-art{width:123%;margin:0 -11.5%;mask-image:radial-gradient(ellipse 52% 51% at 50% 49%,#000 58%,#000a 73%,transparent 99%)}.scene-caption{bottom:0;gap:7px}.scene-caption .art-caption{font-size:12px}.scene-caption>span{font-size:21px}.scene-spark{font-size:23px}.bottom{margin-top:22px;padding:26px 0 22px;grid-template-columns:1fr;gap:24px;text-align:center}.note p{font-size:22px}.section-index{font-size:11px}.countdown{padding:0;text-align:center;border:0}.digits{justify-content:center;font-size:31px;gap:20px}.digits small{font-size:9px}footer{font-size:9px;gap:10px}.fairy-lights{height:20px}.fairy-lights i{width:5px;height:8px}.spark-one{top:13%}.spark-three{bottom:20%}}
+@media(prefers-reduced-motion:reduce){.storybook-art,.scene-spark,.fairy-lights i{animation:none}}
+
+/* A storybook crossing between our two little worlds. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.holiday-transition[hidden]{display:none!important}
+.holiday-transition{position:fixed;inset:0;z-index:50;overflow:hidden;isolation:isolate;touch-action:none;background:rgba(19,12,34,.7);backdrop-filter:blur(13px)}
+.transition-wash{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,#81465a,#35213c 75%)}
+[data-destination=newyear] .transition-wash{background:radial-gradient(ellipse at 50% 60%,#35506b,#19253f 75%)}
+.transition-grain{position:absolute;inset:0;opacity:.4;background-image:radial-gradient(circle,#ffecc6 1px,transparent 1px),radial-gradient(circle,#ffecc6 1px,transparent 1px);background-size:91px 107px,167px 131px;background-position:0 0,35px 47px;mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+.transition-heading{position:absolute;top:clamp(40px,15vh,180px);left:20px;right:20px;text-align:center;margin:0;color:#fff0d1}
+.transition-heading span{display:block;font:10px Arial,sans-serif;letter-spacing:4px;color:#e6c18c;margin-bottom:20px}
+.transition-heading strong{font:clamp(23px,4vw,41px)/1.6 var(--serif);letter-spacing:3px;text-shadow:0 3px 30px #e7be7144}
+.transition-track{position:absolute;top:calc(58% + 118px);left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#f7dfab55 20%,#f7dfab55 80%,transparent)}
+.holiday-runner{position:absolute;top:calc(58% - 166px);left:0;width:clamp(300px,34vw,460px);height:auto;will-change:transform;filter:drop-shadow(0 15px 25px #06061344)}
+.holiday-runner svg{display:block;width:100%;height:auto;overflow:visible}
+.holiday-runner .newyear-scene{display:none}
+[data-destination=newyear] .santa-scene{display:none}
+[data-destination=newyear] .newyear-scene{display:block}
+.walker-body{animation:story-bob .38s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+.walker-leg{transform-box:view-box;transform-origin:185px 249px;animation:story-step .58s ease-in-out infinite alternate}
+.leg-back{animation-delay:-.58s}
+.carried-tree{transform-origin:265px 205px;animation:story-carry .65s ease-in-out infinite alternate}
+.firecracker-string{transform-origin:348px 128px;animation:story-carry .42s ease-in-out infinite alternate}
+.transition-tree-lights,.trailing-magic{animation:twinkle .8s ease-in-out infinite alternate}
+.cracker-pop{animation:story-pop .24s steps(2,end) infinite}
+.cracker-smoke{animation:story-smoke .8s ease-out infinite}
+.transition-footer{position:absolute;bottom:12%;width:100%;text-align:center;color:#e8d3bc;font:13px var(--serif);letter-spacing:3px}
+nav button:disabled{cursor:wait}
+@keyframes story-bob{50%{transform:translateY(-7px) rotate(-1deg)}}
+@keyframes story-step{from{transform:rotate(-16deg)}to{transform:rotate(17deg)}}
+@keyframes story-carry{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes story-pop{from{opacity:.3;transform:translateY(-1px)}to{opacity:1;transform:translateY(3px)}}
+@keyframes story-smoke{from{opacity:.35;transform:translate(0,0)}to{opacity:0;transform:translate(15px,-13px)}}
+@media(max-width:600px){.transition-heading{top:17%}.transition-heading span{font-size:8px;letter-spacing:2px}.transition-heading strong{font-size:23px;letter-spacing:1px}.holiday-runner{top:calc(57% - 124px);width:320px}.transition-track{top:calc(57% + 101px)}.transition-footer{font-size:11px;letter-spacing:1px;bottom:14%}}
+
+.art.storybook-stage{overflow:clip}.storybook-art{flex-shrink:0}

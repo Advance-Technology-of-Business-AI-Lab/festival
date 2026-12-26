@@ -37,11 +37,11 @@
     document.documentElement.dataset.theme = theme;
     $("christmas").setAttribute("aria-pressed", String(theme === "christmas"));
     $("newyear").setAttribute("aria-pressed", String(theme === "newyear"));
-    $("headline").innerHTML = theme === "christmas" ? '冬日所有的美好，<br>都想<span class="italic">与你</span>分享。' : '新年的第一份心动，<br>还是<span class="italic">你</span>。';
+    $("headline").innerHTML = theme === "christmas" ? '这个冬天，<br>把<span class="italic">所有偏爱</span>都给你。' : '新年的第一份心动，<br>还是<span class="italic">你</span>。';
     $("intro").innerHTML = theme === "christmas" ? "把雪花装进信封，把星光系在树梢。<br>今年的圣诞愿望很简单：身边是你，就好。" : "把昨日的温柔，写进明天的序章。<br>新的一年，想和你继续收藏每一个平凡日常。";
     $("art-number").textContent = theme === "christmas" ? "25" : "01";
     $("art-month").textContent = theme === "christmas" ? "DECEMBER" : "JANUARY";
-    $("art-caption").textContent = theme === "christmas" ? "A season of wonder. A lifetime of us." : "Another year. Another chapter of us.";
+    $("art-caption").textContent = theme === "christmas" ? "愿圣诞的魔法，偷偷落在你身边。" : "愿新年的每一束烟花，都为你闪耀。";
     document.querySelector('meta[name="theme-color"]').content = theme === "christmas" ? "#401d28" : "#111e2c";
     document.title = (theme === "christmas" ? "圣诞快乐" : "新年快乐") + "，" + recipient() + " ♡";
     if (updateURL) { const url = new URL(location.href); url.searchParams.set("theme",theme); history.replaceState(null,"",url); }
@@ -118,16 +118,65 @@
   function syncMotion() {
     cancelAnimationFrame(frame);frame=0;last=0;
     document.documentElement.classList.toggle("paused",paused);
-    $("motion").textContent=paused?"开启动效":"暂停动效";
-    $("motion").setAttribute("aria-pressed",String(paused));
     if (!paused && !document.hidden) frame=requestAnimationFrame(animate);
     else { sparks=[];draw(0); }
   }
-  $("christmas").addEventListener("click",()=>setTheme("christmas",true));
-  $("newyear").addEventListener("click",()=>setTheme("newyear",true));
-  $("motion").addEventListener("click",()=>{paused=!paused;syncMotion();});
-  reduced.addEventListener("change",event=>{paused=event.matches;syncMotion();});
-  document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;last=0;}else syncMotion();});
+  let activeTransition = null;
+  function finishTransition() {
+    if (!activeTransition) return;
+    const state = activeTransition;
+    activeTransition = null;
+    clearTimeout(state.midpoint);
+    clearTimeout(state.fallback);
+    state.animations.forEach(animation => animation.cancel());
+    if (theme !== state.target) setTheme(state.target,true);
+    $("holiday-transition").hidden = true;
+    document.querySelector(".page").removeAttribute("aria-busy");
+    $("christmas").disabled = false;
+    $("newyear").disabled = false;
+    $("transition-announcement").textContent = state.target === "christmas" ? "圣诞老人把祝福送到啦。已切换到圣诞。" : "新年快乐！已切换到元旦。";
+  }
+  function switchWithStory(target) {
+    if (activeTransition || target === theme) return;
+    if (reduced.matches || document.hidden || typeof $("holiday-runner").animate !== "function") {
+      setTheme(target,true);
+      return;
+    }
+    const layer = $("holiday-transition");
+    const runner = $("holiday-runner");
+    layer.dataset.destination = target;
+    layer.hidden = false;
+    $("transition-kicker").textContent = target === "christmas" ? "A LITTLE CHRISTMAS MAGIC" : "HERE COMES A HAPPY NEW YEAR";
+    $("transition-title").textContent = target === "christmas" ? "把圣诞的浪漫，搬来你身边" : "噼里啪啦，把好运送给你";
+    $("transition-announcement").textContent = target === "christmas" ? "圣诞老人正在搬来圣诞树。" : "小朋友正带着新年的祝福走来。";
+    document.querySelector(".page").setAttribute("aria-busy","true");
+    $("christmas").disabled = true;
+    $("newyear").disabled = true;
+    const width = runner.getBoundingClientRect().width;
+    const rightward = target === "christmas";
+    const start = rightward ? -width - 30 : innerWidth + 30;
+    const end = rightward ? innerWidth + 30 : -width - 30;
+    const duration = innerWidth < 600 ? 2500 : 2900;
+    const animations = [];
+    activeTransition = {target,animations,midpoint:null,fallback:null};
+    animations.push(layer.animate([{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.84},{opacity:0}],{duration,fill:"both"}));
+    animations.push(runner.animate([{transform:"translate3d("+start+"px,0,0)"},{transform:"translate3d("+end+"px,0,0)"}],{duration,easing:"cubic-bezier(.32,.05,.68,.95)",fill:"both"}));
+    const wash = layer.querySelector(".transition-wash");
+    animations.push(wash.animate([
+      {clipPath:rightward?"inset(0 100% 0 0)":"inset(0 0 0 100%)"},
+      {clipPath:"inset(0 0 0 0)",offset:.53},
+      {clipPath:"inset(0 0 0 0)"}
+    ],{duration,fill:"both"}));
+    activeTransition.midpoint = setTimeout(()=>setTheme(target,true),duration*.54);
+    activeTransition.fallback = setTimeout(finishTransition,duration+300);
+    animations[1].finished.then(finishTransition,()=>{});
+  }
+  $("christmas").addEventListener("click",()=>switchWithStory("christmas"));
+  $("newyear").addEventListener("click",()=>switchWithStory("newyear"));
+  reduced.addEventListener("change",event=>{paused=event.matches;if(paused)finishTransition();syncMotion();});
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){finishTransition();cancelAnimationFrame(frame);frame=0;last=0;}else syncMotion();
+  });
   $("open-letter").addEventListener("click",()=>$("letter").showModal());
   document.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>button.closest("dialog").close()));
   document.querySelectorAll("dialog").forEach(dialog=>dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}}));
@@ -153,6 +202,6 @@
     try { await navigator.clipboard.writeText($("share-link").value);$("copy-status").textContent="已复制，可以发给 TA 了。"; }
     catch(_){$("share-link").focus();$("share-link").select();$("copy-status").textContent="请长按或按 Ctrl/Cmd+C 复制上方链接。";}
   });
-  addEventListener("resize",resize);
+  addEventListener("resize",()=>{finishTransition();resize();});
   resize();setTheme(theme,false);syncMotion();setInterval(tick,1000);
 })();
