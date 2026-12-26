@@ -144,3 +144,17 @@ dialog{padding:32px 24px}.transition-heading{top:18%}.transition-heading span{fo
 @media(min-width:701px) and (max-width:1000px){.puppet-stage{height:520px}.tree-preview{width:66%}}
 @media(max-width:700px){.puppet-stage{height:450px}.tree-preview{width:69%;bottom:58px}.resident-santa{width:64%;left:-3%}.stage-deer{width:25%;left:-3%}.tree-zoom{font-size:9px;padding:7px 10px;bottom:-12px}.tree-ornament{width:34px}.tree-ornament>span{font-size:17px}.tree-entry{margin:15px auto 0;font-size:11px;text-align:center}
 .tree-studio{width:calc(100% - 18px);padding:27px 18px 22px}.studio-heading h2{font-size:24px}.studio-heading .eyebrow{font-size:8px}.studio-heading>p:last-child{font-size:11px}.studio-layout{grid-template-columns:minmax(0,1fr);gap:22px}.decoratable-tree{width:min(100%,44dvh,380px)}.studio-scene{padding:15px 8px}.tree-legend{font-size:9px;margin-top:12px}.studio-footer{align-items:stretch;flex-direction:column;gap:14px}.studio-footer .primary{align-self:flex-start}.studio-footer p{font-size:10px}.slot-heading{font-size:19px}.ornament-viewer #memory-caption{font-size:16px}}
+
+/* Visitors see the published tree; managers prepare and publish a draft. */
+.tree-studio.readonly .studio-layout{grid-template-columns:minmax(0,1fr)}
+.tree-studio.readonly .studio-scene{max-width:540px;width:100%;margin:0 auto}
+.tree-studio.readonly .decoratable-tree{width:min(100%,49dvh,460px)}
+.tree-ornament:disabled{opacity:.65;cursor:default}
+.tree-ornament:disabled:hover{transform:translate(-50%,-50%);box-shadow:0 3px 10px #102c2940}
+.publish-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.publish-actions .primary{margin:0}.publish-actions .text-button{font-size:11px}
+.token-help{color:#80645f;font-size:11px;line-height:1.9;margin:18px 0}.token-help summary{cursor:pointer;color:#92694f}
+.token-help ol{padding-left:20px}.token-help a{text-decoration:underline;text-underline-offset:3px}
+#public-tree-status{white-space:pre-wrap;overflow-wrap:anywhere}
+footer{flex-wrap:wrap}
+@media(max-width:700px){.publish-actions{gap:14px}.publish-actions .primary{font-size:11px}.tree-studio.readonly .decoratable-tree{width:min(100%,44dvh,380px)}}
