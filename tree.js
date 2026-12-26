@@ -263,7 +263,7 @@
   async function apiRequest(path,token,options={}) {
     const response=await fetch(repoAPI+path,{
       method:options.method||"GET",redirect:"error",credentials:"omit",cache:"no-store",
-      headers:{"Accept":options.raw?"application/vnd.github.raw+json":"application/vnd.github.object+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2026-03-10",...(options.body?{"Content-Type":"application/json"}:{})},
+      headers:{"Accept":options.raw?"application/vnd.github.raw+json":(!options.method&&path.startsWith(publicPath)?"application/vnd.github.object+json":"application/vnd.github+json"),"Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2026-03-10",...(options.body?{"Content-Type":"application/json"}:{})},
       ...(options.body?{body:JSON.stringify(options.body)}:{})
     });
     if(!response.ok)throw new Error(authError(response.status));

@@ -67,8 +67,10 @@ jobs:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           for attempt in 1 2 3 4 5 6; do
-            if curl --fail --silent --location "$SITE_URL?v=public-tree-20261226-6" | grep -q 'public-tree-20261226-6'; then
-              echo "Published scene version verified"
+            if curl --fail --silent --location "$SITE_URL?v=public-tree-20261226-7" | grep -q 'public-tree-20261226-7'; then
+            curl --fail --silent --location "${SITE_URL%/}/tree.public.json?fresh=$GITHUB_SHA" > "$RUNNER_TEMP/live-tree.json"
+            node -e "const d=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));if(d.version!==1||!Array.isArray(d.ornaments)||d.ornaments.length!==10)throw new Error('Public photo tree unavailable');" "$RUNNER_TEMP/live-tree.json"
+              echo "Published page and public photo data verified"
               exit 0
             fi
             sleep 5

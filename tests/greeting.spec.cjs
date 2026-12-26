@@ -119,7 +119,7 @@ test("explicit holiday navigation animates even with ambient reduced motion", as
   await page.goto("/?manage=1");
   await expect(page.locator(".christmas-world")).toBeVisible();
   await expect(page.locator("img[src]")).toHaveCount(0);
-  await expect(page.locator('link[rel=stylesheet]')).toHaveAttribute("href",/public-tree-20261226-6/);
+  await expect(page.locator('link[rel=stylesheet]')).toHaveAttribute("href",/public-tree-20261226-7/);
   await page.locator("#newyear").click();
   await expect(page.locator("#holiday-transition")).toBeVisible();
   await expect(page.locator("#holiday-transition")).toHaveAttribute("data-actor","christmas");
@@ -285,7 +285,7 @@ async function mockGitHub(page,state,options={}){
   await page.route(GITHUB_API+"**",async route=>{
     const request=route.request(),headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"Authorization,Content-Type,Accept,X-GitHub-Api-Version","Access-Control-Allow-Methods":"GET,PUT,OPTIONS"};
     if(request.method()==="OPTIONS")return route.fulfill({status:204,headers});
-    calls.push({method:request.method(),url:request.url(),authorization:request.headers().authorization,body:request.postDataJSON()});
+    calls.push({method:request.method(),url:request.url(),authorization:request.headers().authorization,accept:request.headers().accept,body:request.postDataJSON()});
     const reply=(status,value)=>route.fulfill({status,headers,contentType:"application/json",body:JSON.stringify(value)});
     if(options.denied)return reply(403,{message:"Forbidden"});
     if(request.method()==="PUT"){
@@ -342,6 +342,8 @@ test("publishing uploads a photo once, clears credentials, and a new visitor see
   const writes=calls.filter(call=>call.method==="PUT");
   expect(writes).toHaveLength(1);expect(writes[0].body.sha).toBe("test-current-blob");
   expect(writes[0].body.branch).toBe("main");
+  expect(writes[0].accept).toBe("application/vnd.github+json");
+  expect(calls.find(call=>new URL(call.url).pathname.endsWith("/festival")).accept).toBe("application/vnd.github+json");
   expect(state.value.ornaments[0].kind).toBe("photo");
   expect(JSON.stringify(state.value)).not.toContain("TEST_ONLY_NOT_A_REAL_CREDENTIAL");
   await expect(page.locator("#github-publish-token")).toHaveValue("");
