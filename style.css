@@ -99,3 +99,6 @@ nav button:disabled{cursor:wait}
 @media(max-width:600px){.transition-heading{top:17%}.transition-heading span{font-size:8px;letter-spacing:2px}.transition-heading strong{font-size:23px;letter-spacing:1px}.holiday-runner{top:calc(57% - 124px);width:320px}.transition-track{top:calc(57% + 101px)}.transition-footer{font-size:11px;letter-spacing:1px;bottom:14%}}
 
 .art.storybook-stage{overflow:clip}.storybook-art{flex-shrink:0}
+
+/* Keep decorative lights and intrinsic illustration sizes inside the viewport. */
+.fairy-lights{overflow:hidden;height:38px}.fairy-lights:before{left:0;width:100%}.hero>*{min-width:0}
