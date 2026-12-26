@@ -54,10 +54,22 @@ jobs:
         run: |
           mkdir _site
           cp index.html style.css app.js config.js favicon.svg .nojekyll _site/
-          cp -R assets _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published page uses current assets
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            if curl --fail --silent --location "$SITE_URL?v=puppets-20261226-3" | grep -q 'puppets-20261226-3'; then
+              echo "Published scene version verified"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Published page has not refreshed to current version"
+          exit 1

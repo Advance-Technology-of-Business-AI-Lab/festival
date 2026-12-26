@@ -12,8 +12,8 @@ test("both storybook themes, letter and wishes", async ({ page }) => {
   await page.locator("#newyear").click();
   await expect(page.locator("html")).toHaveAttribute("data-theme","newyear");
   await expect(page.locator("#headline")).toContainText("新年的第一份心动");
-  await expect(page.locator(".christmas-art")).not.toBeVisible();
-  await expect(page.locator(".newyear-art")).toBeVisible();
+  await expect(page.locator(".christmas-world")).not.toBeVisible();
+  await expect(page.locator(".newyear-world")).toBeVisible();
   await page.locator("#open-letter").click();
   await expect(page.locator("#letter-body")).toContainText("新年快乐");
   await page.locator("#letter [data-close]").click();
@@ -74,21 +74,23 @@ test("characters cross the entire viewport in opposite directions", async ({ pag
   const overlay=page.locator("#holiday-transition"),runner=page.locator("#holiday-runner");
   await expect(overlay).toBeVisible();
   await expect(overlay).toHaveAttribute("data-destination","newyear");
-  await expect(page.locator(".newyear-scene")).toBeVisible();
+  await expect(overlay).toHaveAttribute("data-actor","christmas");
+  await expect(page.locator(".santa-scene")).toBeVisible();
   const kidStart=await runner.boundingBox();
   await page.waitForTimeout(450);
   const kidLater=await runner.boundingBox();
-  expect(kidLater.x).toBeLessThan(kidStart.x);
+  expect(kidLater.x).toBeGreaterThan(kidStart.x);
   expect(await overlay.evaluate(el=>el.getBoundingClientRect().width)).toBe(1200);
   await expect(overlay).not.toBeVisible({timeout:5000});
   await expect(page.locator("html")).toHaveAttribute("data-theme","newyear");
   await page.locator("#christmas").click();
   await expect(overlay).toHaveAttribute("data-destination","christmas");
-  await expect(page.locator(".santa-scene")).toBeVisible();
+  await expect(overlay).toHaveAttribute("data-actor","newyear");
+  await expect(page.locator(".newyear-scene")).toBeVisible();
   const santaStart=await runner.boundingBox();
   await page.waitForTimeout(450);
   const santaLater=await runner.boundingBox();
-  expect(santaLater.x).toBeGreaterThan(santaStart.x);
+  expect(santaLater.x).toBeLessThan(santaStart.x);
   await expect(overlay).not.toBeVisible({timeout:5000});
   await expect(page.locator("html")).toHaveAttribute("data-theme","christmas");
   await expect(page.locator("#newyear")).toBeEnabled();
@@ -105,13 +107,48 @@ test("mobile transition stays inside screen and cleans up on resize", async ({ p
   await expect(page.locator("html")).toHaveAttribute("data-theme","newyear");
   await expect(page.locator("#newyear")).toBeEnabled();
 });
-test("reduced motion switches without a crossing and storybook images load", async ({ page }) => {
+
+test("explicit holiday navigation animates even with ambient reduced motion", async ({ page }) => {
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto("/");
-  await expect(page.locator(".christmas-art")).toBeVisible();
-  await expect.poll(()=>page.locator(".christmas-art").evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+  await expect(page.locator(".christmas-world")).toBeVisible();
+  await expect(page.locator("img")).toHaveCount(0);
+  await expect(page.locator('link[rel=stylesheet]')).toHaveAttribute("href",/puppets-20261226-3/);
   await page.locator("#newyear").click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme","newyear");
-  await expect(page.locator("#holiday-transition")).not.toBeVisible();
-  await expect.poll(()=>page.locator(".newyear-art").evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+  await expect(page.locator("#holiday-transition")).toBeVisible();
+  await expect(page.locator("#holiday-transition")).toHaveAttribute("data-actor","christmas");
+  await expect(page.locator("#holiday-transition")).not.toBeVisible({timeout:5000});
+  await expect(page.locator(".newyear-world")).toBeVisible();
+});
+test("desktop layout leaves the greeting enough width and theme scene matches", async ({ page }) => {
+  for(const width of [1024,1440,1920]){
+    await page.setViewportSize({width,height:900});
+    await page.goto("/?theme=newyear");
+    const copy=await page.locator(".copy").boundingBox();
+    const stage=await page.locator(".puppet-stage").boundingBox();
+    expect(copy.width).toBeGreaterThan(350);
+    expect(stage.width).toBeLessThan(width*.65);
+    expect(copy.x+copy.width).toBeLessThanOrEqual(stage.x+1);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    await expect(page.locator(".christmas-world")).not.toBeVisible();
+    await expect(page.locator(".newyear-world")).toBeVisible();
+  }
+});
+test("visual review of composed scenes and actual crossing frames", async ({ page }) => {
+  const capture=async name=>{
+    const jpeg=await page.screenshot({type:"jpeg",quality:65,fullPage:true});
+    const encoded=jpeg.toString("base64");
+    for(let i=0;i<encoded.length;i+=12000)console.log(name+"="+encoded.slice(i,i+12000));
+  };
+  await page.setViewportSize({width:1280,height:900});
+  await page.goto("/");
+  await capture("REVIEW_CHRISTMAS");
+  await page.locator("#newyear").click();
+  await page.waitForTimeout(1750);
+  await capture("REVIEW_CROSSING");
+  await expect(page.locator("#holiday-transition")).not.toBeVisible({timeout:5000});
+  await capture("REVIEW_NEWYEAR");
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("/");
+  await capture("REVIEW_MOBILE");
 });

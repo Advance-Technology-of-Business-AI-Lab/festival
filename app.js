@@ -138,29 +138,30 @@
   }
   function switchWithStory(target) {
     if (activeTransition || target === theme) return;
-    if (reduced.matches || document.hidden || typeof $("holiday-runner").animate !== "function") {
+    if (document.hidden || typeof $("holiday-runner").animate !== "function") {
       setTheme(target,true);
       return;
     }
     const layer = $("holiday-transition");
     const runner = $("holiday-runner");
     layer.dataset.destination = target;
+    layer.dataset.actor = theme;
     layer.hidden = false;
-    $("transition-kicker").textContent = target === "christmas" ? "A LITTLE CHRISTMAS MAGIC" : "HERE COMES A HAPPY NEW YEAR";
-    $("transition-title").textContent = target === "christmas" ? "把圣诞的浪漫，搬来你身边" : "噼里啪啦，把好运送给你";
-    $("transition-announcement").textContent = target === "christmas" ? "圣诞老人正在搬来圣诞树。" : "小朋友正带着新年的祝福走来。";
+    $("transition-kicker").textContent = theme === "christmas" ? "WITH LOVE, FROM CHRISTMAS" : "WITH JOY, FROM NEW YEAR";
+    $("transition-title").textContent = theme === "christmas" ? "圣诞老人，送你走进新的一年" : "带着新年的好运，跑回圣诞童话";
+    $("transition-announcement").textContent = theme === "christmas" ? "圣诞老人搬着圣诞树，从左往右送你去元旦。" : "小朋友带着鞭炮，从右往左跑回圣诞。";
     document.querySelector(".page").setAttribute("aria-busy","true");
     $("christmas").disabled = true;
     $("newyear").disabled = true;
     const width = runner.getBoundingClientRect().width;
-    const rightward = target === "christmas";
+    const rightward = theme === "christmas";
     const start = rightward ? -width - 30 : innerWidth + 30;
     const end = rightward ? innerWidth + 30 : -width - 30;
-    const duration = innerWidth < 600 ? 2500 : 2900;
+    const duration = innerWidth < 600 ? 3000 : 3500;
     const animations = [];
     activeTransition = {target,animations,midpoint:null,fallback:null};
     animations.push(layer.animate([{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.84},{opacity:0}],{duration,fill:"both"}));
-    animations.push(runner.animate([{transform:"translate3d("+start+"px,0,0)"},{transform:"translate3d("+end+"px,0,0)"}],{duration,easing:"cubic-bezier(.32,.05,.68,.95)",fill:"both"}));
+    animations.push(runner.animate([{transform:"translate3d("+start+"px,-38%,0)"},{transform:"translate3d("+end+"px,-38%,0)"}],{duration,easing:"cubic-bezier(.32,.05,.68,.95)",fill:"both"}));
     const wash = layer.querySelector(".transition-wash");
     animations.push(wash.animate([
       {clipPath:rightward?"inset(0 100% 0 0)":"inset(0 0 0 100%)"},
