@@ -134,7 +134,7 @@
     document.querySelector(".page").removeAttribute("aria-busy");
     $("christmas").disabled = false;
     $("newyear").disabled = false;
-    $("transition-announcement").textContent = state.target === "christmas" ? "圣诞老人把祝福送到啦。已切换到圣诞。" : "新年快乐！已切换到元旦。";
+    $("transition-announcement").textContent = state.target === "christmas" ? "小朋友已送你回到圣诞。圣诞快乐！" : "圣诞老人已送你来到元旦。新年快乐！";
   }
   function switchWithStory(target) {
     if (activeTransition || target === theme) return;
@@ -203,6 +203,6 @@
     try { await navigator.clipboard.writeText($("share-link").value);$("copy-status").textContent="已复制，可以发给 TA 了。"; }
     catch(_){$("share-link").focus();$("share-link").select();$("copy-status").textContent="请长按或按 Ctrl/Cmd+C 复制上方链接。";}
   });
-  addEventListener("resize",()=>{finishTransition();resize();});
+  addEventListener("resize",()=>{if(innerWidth!==w)finishTransition();resize();});
   resize();setTheme(theme,false);syncMotion();setInterval(tick,1000);
 })();

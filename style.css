@@ -94,3 +94,7 @@ label{display:block;font-size:12px;margin:20px 0 8px}input,textarea{width:100%;p
 dialog{padding:32px 24px}.transition-heading{top:18%}.transition-heading span{font-size:8px;letter-spacing:1.5px}.transition-heading strong{font-size:22px;letter-spacing:1px}.holiday-runner{width:330px}.transition-track{top:calc(50% + 90px)}.transition-footer{font-size:10px;letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){.theme-world *,.stage-tree,.stage-star,.fairy-lights i{animation:none!important}}
 .paused .theme-world *,.paused .stage-tree,.paused .stage-star,.paused .fairy-lights i{animation-play-state:paused}
+
+/* Keep the tree's star inside its own scene at every viewport. */
+.puppet-stage .stage-tree{height:84%;width:auto;max-width:56%;max-height:420px}
+@media(max-width:700px){.puppet-stage .stage-tree{height:77%;max-width:54%;max-height:300px}}

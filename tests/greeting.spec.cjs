@@ -113,7 +113,7 @@ test("explicit holiday navigation animates even with ambient reduced motion", as
   await page.goto("/");
   await expect(page.locator(".christmas-world")).toBeVisible();
   await expect(page.locator("img")).toHaveCount(0);
-  await expect(page.locator('link[rel=stylesheet]')).toHaveAttribute("href",/puppets-20261226-3/);
+  await expect(page.locator('link[rel=stylesheet]')).toHaveAttribute("href",/puppets-20261226-4/);
   await page.locator("#newyear").click();
   await expect(page.locator("#holiday-transition")).toBeVisible();
   await expect(page.locator("#holiday-transition")).toHaveAttribute("data-actor","christmas");
@@ -136,7 +136,7 @@ test("desktop layout leaves the greeting enough width and theme scene matches", 
 });
 test("visual review of composed scenes and actual crossing frames", async ({ page }) => {
   const capture=async name=>{
-    const jpeg=await page.screenshot({type:"jpeg",quality:65,fullPage:true});
+    const jpeg=await page.screenshot({type:"jpeg",quality:65,fullPage:name!=="REVIEW_CROSSING",animations:"allow"});
     const encoded=jpeg.toString("base64");
     for(let i=0;i<encoded.length;i+=12000)console.log(name+"="+encoded.slice(i,i+12000));
   };
@@ -144,7 +144,8 @@ test("visual review of composed scenes and actual crossing frames", async ({ pag
   await page.goto("/");
   await capture("REVIEW_CHRISTMAS");
   await page.locator("#newyear").click();
-  await page.waitForTimeout(1750);
+  await page.waitForTimeout(1500);
+  await expect(page.locator("#holiday-transition")).toBeVisible();
   await capture("REVIEW_CROSSING");
   await expect(page.locator("#holiday-transition")).not.toBeVisible({timeout:5000});
   await capture("REVIEW_NEWYEAR");
