@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="christmas">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#401d28"><meta name="description" content="把冬日的浪漫，和新年的第一份祝福，都留给你。">
+<meta name="referrer" content="no-referrer"><title>把节日，过成我们的纪念日</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
+<script src="./config.js" defer></script><script src="./app.js" defer></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="page">
+<header><a class="wordmark" href="./" aria-label="节日祝福首页">little celebrations<span>FOR YOU, ALWAYS.</span></a>
+<nav aria-label="选择节日"><button type="button" id="christmas" aria-pressed="true">圣诞 <span>12.25</span></button><button type="button" id="newyear" aria-pressed="false">元旦 <span>01.01</span></button></nav>
+<button type="button" class="quiet motion" id="motion" aria-pressed="false">暂停动效</button></header>
+<main>
+<section class="hero" aria-labelledby="headline">
+<div class="copy"><p class="eyebrow"><span class="tiny-star">✦</span> A LITTLE MAGIC, JUST FOR YOU</p>
+<p class="dedication">亲爱的 <span data-recipient>你</span>，</p>
+<h1 id="headline">冬日所有的美好，<br>都想<span class="italic">与你</span>分享。</h1>
+<p class="intro" id="intro">把雪花装进信封，把星光系在树梢。<br>今年的圣诞愿望很简单：身边是你，就好。</p>
+<div class="actions"><button class="primary" type="button" id="open-letter">拆开这封信 <span>↗</span></button><button class="text-button" type="button" id="celebrate">许一个小愿望 <span>✧</span></button></div>
+<p id="wish" class="wish" role="status" aria-live="polite">愿所有不期而遇，都是我们的小幸运。</p>
+</div>
+<div class="art" aria-hidden="true">
+<div class="halo"></div><span class="orbit o1">✧</span><span class="orbit o2">✦</span><span class="orbit o3">✧</span>
+<div class="art-label"><span id="art-number">25</span><small id="art-month">DECEMBER</small></div>
+<svg class="tree" viewBox="0 0 480 560" fill="none">
+<defs><linearGradient id="pine" x1="90" y1="120" x2="380" y2="480" gradientUnits="userSpaceOnUse"><stop stop-color="#466d5b"/><stop offset=".5" stop-color="#203f36"/><stop offset="1" stop-color="#102c28"/></linearGradient><linearGradient id="gold"><stop stop-color="#f9e2aa"/><stop offset="1" stop-color="#b58a48"/></linearGradient><radialGradient id="glow"><stop stop-color="#f8daa2" stop-opacity=".5"/><stop offset="1" stop-color="#f8daa2" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="240" cy="503" rx="148" ry="18" fill="#100c15" opacity=".28"/>
+<path d="M224 424h32v77h-32z" fill="#86634c"/><path d="M240 73 147 227h48L113 332h51L70 455q170 42 340 0L315 332h51l-83-105h49L240 73Z" fill="url(#pine)" stroke="#78907b" stroke-opacity=".25"/>
+<path d="M182 211q57 44 119 3M142 316q100 57 195 1M102 425q137 59 275 0" stroke="url(#gold)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 9"/>
+<path d="m240 42 8 20 22 2-17 14 5 22-18-12-18 12 5-22-17-14 22-2 8-20Z" fill="url(#gold)"/>
+<circle cx="240" cy="73" r="65" fill="url(#glow)"/>
+<g class="lights" fill="#ffe2a4"><circle cx="208" cy="179" r="4"/><circle cx="277" cy="203" r="4"/><circle cx="166" cy="295" r="4"/><circle cx="235" cy="254" r="4"/><circle cx="307" cy="320" r="4"/><circle cx="145" cy="410" r="4"/><circle cx="225" cy="365" r="4"/><circle cx="331" cy="432" r="4"/></g>
+<g fill="#ad4d55" stroke="#e3a191" stroke-width="1"><circle cx="244" cy="199" r="10"/><circle cx="197" cy="287" r="13"/><circle cx="282" cy="369" r="14"/><circle cx="191" cy="419" r="10"/></g>
+<g fill="url(#gold)"><circle cx="270" cy="284" r="10"/><circle cx="164" cy="365" r="9"/><circle cx="323" cy="402" r="8"/><circle cx="234" cy="447" r="12"/></g>
+<g transform="translate(92 453) rotate(-6)"><rect width="74" height="54" rx="3" fill="#c4a375"/><path d="M31 0h12v54H31z" fill="#77404a"/><path d="M0 13h74" stroke="#f7ddb2" stroke-width="3"/><path d="M36 0C6-23 12-36 36-7 62-36 72-16 36 0Z" stroke="#d6b887" stroke-width="4"/></g>
+<g transform="translate(293 464) rotate(7)"><rect width="80" height="47" rx="3" fill="#8d3b4b"/><path d="M34 0h10v47H34z" fill="#dec28f"/><path d="M0 10h80" stroke="#b35f6c" stroke-width="3"/><path d="M39 0C10-25 15-30 39-6 62-34 73-18 39 0Z" stroke="#dec28f" stroke-width="4"/></g>
+</svg>
+<div class="year-art"><div class="year-orbit"></div><p>HELLO,</p><strong id="year-number">2027</strong><span>每一个明天，都有你。</span><i>✦</i></div>
+<p class="art-caption" id="art-caption">A season of wonder. A lifetime of us.</p>
+</div>
+</section>
+<section class="bottom" aria-label="节日寄语与倒计时">
+<div class="note"><span class="section-index">01 / OUR LITTLE TRADITION</span><p>日子平常，<em>因为有你而闪闪发光。</em></p></div>
+<div class="countdown"><span class="section-index" id="countdown-label">距离一起迎接 2027</span><div class="digits" id="countdown" aria-label="新年倒计时">—</div><small>北京时间 · UTC+8</small></div>
+</section>
+</main>
+<footer><span>Made with love, for <span data-recipient>你</span>.</span><span>冬有暖意 · 岁岁有你</span><button type="button" id="customize" class="quiet">写下我们的名字 ↗</button></footer>
+</div>
+<dialog id="letter" aria-labelledby="letter-title"><button class="close" type="button" data-close aria-label="关闭信件">×</button><p class="eyebrow">A LETTER, JUST FOR YOU</p><h2 id="letter-title">给最特别的<span data-recipient>你</span></h2><div class="letter-body" id="letter-body"></div><p class="signature">一直陪着你的<br><span data-sender>我</span> ♡</p><p class="letter-date" id="letter-date"></p></dialog>
+<dialog id="editor" aria-labelledby="editor-title"><button class="close" type="button" data-close aria-label="关闭定制">×</button><p class="eyebrow">MAKE IT OURS</p><h2 id="editor-title">把祝福写给 TA</h2><form id="custom-form">
+<label for="recipient">给谁的称呼</label><input id="recipient" name="recipient" maxlength="24" placeholder="例如：宝贝" required>
+<label for="sender">你的落款</label><input id="sender" name="sender" maxlength="24" placeholder="例如：一直想你的我" required>
+<label for="message">想说的话（两个节日共用，最多 1200 字）</label><textarea id="message" name="message" rows="5" maxlength="1200" required></textarea>
+<p class="form-hint">生成的链接包含这段祝福，收到链接的人均可阅读。</p><button class="primary" type="submit">生成专属祝福链接 ↗</button></form>
+<div id="share-result" hidden><label for="share-link">复制这个链接发给 TA</label><input id="share-link" readonly><button class="text-button" id="copy-link" type="button">复制链接</button><p id="copy-status" role="status"></p></div></dialog>
+<noscript><p class="noscript">愿这个冬天有人陪你，愿新年的每一天都有好事发生。开启 JavaScript 可以查看动态祝福与信件。</p></noscript>
+</body></html>

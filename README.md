@@ -1,1 +1,58 @@
-# festival
+# Festival · little celebrations
+
+给特别的人，一份可以打开的节日祝福。圣诞与元旦双主题的静态 HTML 页面，可直接部署到 GitHub Pages。
+
+## 页面
+
+- 圣诞：酒红背景、松绿圣诞树、金色灯光、飘雪。
+- 元旦：深蓝背景、年份展示、粒子烟花。
+- 北京时间跨年倒计时，元旦当天显示「新年快乐」。
+- 点击拆信；点击许愿；可暂停动画；遵从系统减少动态效果偏好。
+- 手机与桌面布局；无外部字体、图片、分析脚本或音乐。
+- 自定义称呼、落款和祝福，生成可直接分享的链接。
+
+## 首次启用 GitHub Pages
+
+1. 打开 [Settings → Pages](https://github.com/Advance-Technology-of-Business-AI-Lab/festival/settings/pages)。
+2. 在 **Build and deployment → Source** 选择 **GitHub Actions**。
+3. 打开 [Actions](https://github.com/Advance-Technology-of-Business-AI-Lab/festival/actions)，选择 **Deploy holiday greetings**，点击 **Run workflow**。
+4. 测试与部署成功后，访问：
+   - [圣诞祝福](https://advance-technology-of-business-ai-lab.github.io/festival/?theme=christmas)
+   - [元旦祝福](https://advance-technology-of-business-ai-lab.github.io/festival/?theme=newyear)
+
+之后推送 main 会自动测试并部署。工作流只上传站点文件，不发布测试与仓库文档。
+
+如果无需 Actions，也可在 Pages 里选择 **Deploy from a branch → main → /(root) → Save**，根目录已包含 index.html 与 .nojekyll。
+
+## 定制
+
+简单方式：页面底部点「写下我们的名字」，填入称呼、落款和想说的话，再生成并复制链接。祝福存储于链接的 fragment 中；不写入 GitHub 仓库，不向后端提交。**收到完整链接的人可以读到内容，它不是加密私信。** 长祝福会产生较长链接。
+
+永久修改默认内容：编辑 `config.js` 中的 `recipient`、`sender`、`christmasMessage`、`newyearMessage`，提交到 main 即可。默认主题由 `defaultTheme` 控制；也可用 `?theme=christmas` 或 `?theme=newyear` 指定。仓库和默认祝福均为公开内容。
+
+## 本地预览与验证
+
+在仓库目录运行 `python -m http.server 8000`，打开 http://localhost:8000 。
+
+浏览器测试：
+```sh
+npm install --no-save @playwright/test
+npx playwright install chromium
+npx playwright test
+```
+
+测试会自动启动本地预览服务器，覆盖双主题、信件、定制链接、动效开关、手机布局与元旦日期边界。
+
+## 文件
+
+| 文件 | 用途 |
+| --- | --- |
+| index.html | 结构与对话框 |
+| style.css | 双主题、手机布局与动效 |
+| app.js | 主题切换、倒计时、粒子动画、分享 |
+| config.js | 可编辑的默认祝福 |
+| favicon.svg | 爱心图标 |
+| tests/ | 浏览器交互测试 |
+| .github/workflows/pages.yml | 验证与部署 |
+
+页面无需构建、数据库或服务端，后续节日可沿用同一仓库扩展。
