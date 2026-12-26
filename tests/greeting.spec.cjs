@@ -35,6 +35,7 @@ test("personal greeting survives a shared link and renders as text", async ({ pa
   const link = await page.locator("#share-link").inputValue();
   expect(link).toContain("#recipient=");
   await page.goto(link);
+  await page.reload(); // Open the shared greeting as a fresh visit, rather than retaining the editor dialog.
   await expect(page.locator(".dedication")).toContainText("小可爱");
   await page.locator("#open-letter").click();
   await expect(page.locator("#letter-body")).toHaveText('新年快乐！\n<script>window.injected=true</script>');
